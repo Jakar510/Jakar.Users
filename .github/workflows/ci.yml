@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches-ignore: [ master ] # master runs CI through publish.yml
+    branches-ignore: [ master, 'release/**' ] # these run CI through publish.yml
   pull_request:
   workflow_call: # publish.yml runs this first
 
@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       # nuget.config lists a local feed that only exists on the dev machine; CI restores from nuget.org.
       - name: Use nuget.org only

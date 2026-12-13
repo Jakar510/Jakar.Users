@@ -10,7 +10,7 @@
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, 'release/**' ]
   workflow_dispatch:
 
 concurrency:
@@ -42,7 +42,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       # nuget.config lists a local feed that only exists on the dev machine; CI restores from nuget.org.
       - name: Use nuget.org only
